@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>KLIK Satu — UPTD. Puskesmas Klungkung I</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        teal: {
+                            50: '#F0FDFA',
+                            100: '#CCFBF1',
+                            500: '#14B8A6',
+                            600: '#0D9488',
+                            700: '#0F766E',
+                            800: '#115E59',
+                            900: '#134E4A',
+                        },
+                        emerald: {
+                            50: '#ECFDF5',
+                            100: '#D1FAE5',
+                            500: '#10B981',
+                            600: '#059669',
+                            700: '#047857',
+                        },
+                        amber: {
+                            50: '#FFFBEB',
+                            100: '#FEF3C7',
+                            500: '#F59E0B',
+                            600: '#D97706',
+                            700: '#B45309',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(13, 148, 136, 0.08), 0 2px 6px -1px rgba(0, 0, 0, 0.03)',
+                        'card': '0 2px 12px rgba(15, 23, 42, 0.05)',
+                        'float': '0 10px 30px -5px rgba(15, 23, 42, 0.15)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom scrollbar hiding for sleek mobile app feel */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Subtle tap animation & lift */
+        .app-card {
+            transition: transform 0.18s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.18s ease, border-color 0.18s ease;
+        }
+        .app-card:active {
+            transform: scale(0.975);
+        }
+        @media (hover: hover) {
+            .app-card:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 10px 25px -5px rgba(13, 148, 136, 0.12), 0 4px 10px -2px rgba(0, 0, 0, 0.04);
+            }
+        }
+
+        /* Tab fade transition */
+        .tab-panel {
+            animation: fadeSlideUp 0.28s ease-out forwards;
+        }
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Modal backdrop & sheet transition */
+        .modal-sheet {
+            transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+        }
+
+        /* Decorative subtle Bali/Klungkung geometric wave pattern on header */
+        .header-pattern {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1.5px, transparent 1.5px);
+            background-size: 18px 18px;
+        }
+
+        /* Desktop phone frame background */
+        @media (min-width: 640px) {
+            body {
+                background: radial-gradient(circle at top left, #CCFBF1 0%, #F0FDFA 40%, #E2E8F0 100%);
+            }
+        }
+    .splash-logo{animation:muncul .8s ease-out}@keyframes muncul{from{transform:scale(.7);opacity:0}}
+@media(max-width:639px){#app-shell header{padding-top:calc(1.5rem + env(safe-area-inset-top))}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+a[hidden]{display:none!important}
+</style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex items-center justify-center sm:py-8 sm:px-4 selection:bg-teal-100 selection:text-teal-800">
+
+    <!-- Mobile App Shell Container (Phone frame on desktop, full screen on mobile) -->
+    <div id="app-shell" class="relative w-full sm:max-w-[420px] h-[100dvh] sm:h-[860px] sm:max-h-[880px] bg-slate-50 sm:rounded-[2.75rem] sm:border-[10px] sm:border-slate-900 sm:shadow-[0_25px_70px_-15px_rgba(15,23,42,0.35)] flex flex-col overflow-hidden">
+
+        <div id="splash" class="absolute inset-0 z-[60] flex flex-col items-center justify-center text-center px-8 text-white bg-gradient-to-br from-teal-700 via-teal-600 to-emerald-500 transition-opacity duration-500">
+<div class="splash-logo w-24 h-24 rounded-3xl bg-white flex items-center justify-center shadow-xl"><i data-lucide="heart-pulse" class="w-12 h-12 text-teal-600"></i></div>
+<p class="font-display text-3xl font-extrabold mt-5">KLIK Satu</p>
+<p class="text-sm mt-2">Konsultasi Layanan &amp; Informasi Kesehatan Terpadu</p>
+<p class="text-xs font-semibold mt-10">UPTD. Puskesmas Klungkung I</p></div>
+<!-- Desktop Notch Simulation -->
+        <div class="hidden sm:flex absolute top-0 left-1/2 -translate-x-1/2 w-32 h-5 bg-slate-900 rounded-b-2xl z-40 items-center justify-center gap-2">
+            <div class="w-10 h-1 bg-slate-700 rounded-full"></div>
+            <div class="w-2 h-2 bg-slate-700 rounded-full"></div>
+        </div>
+
+        <!-- Scrollable App Viewport -->
+        <div id="scroll-container" class="flex-1 overflow-y-auto no-scrollbar pb-24">
+
+            <!-- ================= HEADER AREA ================= -->
+            <header class="relative bg-gradient-to-br from-teal-700 via-teal-600 to-emerald-600 text-white pt-6 sm:pt-9 pb-14 px-5 rounded-b-[2rem] shadow-soft overflow-hidden">
+                <!-- Decorative Pattern & Ambient Glow -->
+                <div class="absolute inset-0 header-pattern opacity-60 pointer-events-none"></div>
+                <div class="absolute -top-12 -right-12 w-44 h-44 bg-amber-400/20 rounded-full blur-2xl pointer-events-none"></div>
+                <div class="absolute bottom-0 -left-10 w-36 h-36 bg-emerald-300/20 rounded-full blur-xl pointer-events-none"></div>
+
+                <!-- Top Bar: Institutional Badge & Share Button -->
+                <div class="relative z-10 flex items-center justify-between gap-2 mb-6">
+                    <div class="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-md border border-white/20 px-3 py-1.5 rounded-full">
+                        <span class="w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.8)]"></span>
+                        <span class="text-[11px] font-semibold tracking-wide text-white/95 truncate max-w-[215px]">
+                            UPTD. Puskesmas Klungkung I • Klungkung
+                        </span>
+                    </div>
+
+                    <button id="btn-share" onclick="copyPortalLink()" aria-label="Bagikan Tautan KLIK Satu"
+                        class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 active:scale-95 backdrop-blur-md border border-white/25 flex items-center justify-center transition-all cursor-pointer">
+                        <i data-lucide="share-2" class="w-4 h-4 text-white"></i>
+                    </button>
+                </div>
+
+                <!-- Identity Section: Logo, Title, Subtitle, Status -->
+                <div class="relative z-10 flex flex-col items-center text-center">
+                    <!-- App Logo / Avatar -->
+                    <div class="relative mb-3.5">
+                        <div class="w-20 h-20 rounded-2xl bg-white p-1 shadow-xl rotate-3 hover:rotate-0 transition-transform duration-300">
+                            <div class="w-full h-full rounded-xl bg-gradient-to-br from-emerald-50 to-teal-100 flex items-center justify-center relative overflow-hidden border border-teal-200/60">
+                                <!-- Stylized Health Cross + Pulse Icon -->
+                                <svg class="w-11 h-11 text-teal-600" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="18" y="6" width="12" height="36" rx="4" fill="currentColor" fill-opacity="0.18"/>
+                                    <rect x="6" y="18" width="36" height="12" rx="4" fill="currentColor" fill-opacity="0.18"/>
+                                    <path d="M24 10V38M10 24H38" stroke="#0D9488" stroke-width="5.5" stroke-linecap="round"/>
+                                    <path d="M12 24H18L21 17L26 31L29.5 22L32 24H36" stroke="#D97706" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <!-- Verified Institutional Badge -->
+                        <div class="absolute -bottom-1.5 -right-1.5 w-7 h-7 rounded-full bg-amber-500 border-2 border-white flex items-center justify-center shadow-md" title="Portal Resmi">
+                            <i data-lucide="badge-check" class="w-4 h-4 text-white"></i>
+                        </div>
+                    </div>
+
+                    <h1 class="font-display text-2xl font-extrabold tracking-tight text-white">
+                        KLIK Satu
+                    </h1>
+                    <p class="text-[13px] text-emerald-50/95 font-medium max-w-[280px] leading-snug mt-1">
+                        Konsultasi Layanan &amp; Informasi Kesehatan Terpadu
+                    </p>
+
+                    <!-- Status Pill: IGD 24 Jam Aktif -->
+                    <button onclick="openModal('modal-igd')" class="mt-3.5 inline-flex items-center gap-2 bg-emerald-900/35 hover:bg-emerald-900/50 border border-emerald-200/30 backdrop-blur-sm px-3.5 py-1.5 rounded-full transition-colors cursor-pointer">
+                        <span class="relative flex h-2.5 w-2.5">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-300 opacity-80"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
+                        </span>
+                        <span class="text-xs font-semibold text-white tracking-wide">IGD 24 Jam Aktif</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- ================= QUICK ACTION PILLS (Overlapping Header) ================= -->
+            <div class="relative z-20 -mt-7 px-4">
+                <div class="bg-white rounded-2xl p-2 shadow-card border border-slate-100 grid grid-cols-3 gap-1.5">
+                    <!-- Quick Action 1: IGD 24 Jam -->
+                    <button onclick="openModal('modal-igd')" class="app-card flex flex-col items-center justify-center py-2.5 px-2 rounded-xl bg-rose-50/70 hover:bg-rose-50 text-rose-700 transition-colors cursor-pointer">
+                        <div class="w-8 h-8 rounded-full bg-rose-100 flex items-center justify-center mb-1">
+                            <i data-lucide="ambulance" class="w-4 h-4 text-rose-600"></i>
+                        </div>
+                        <span class="text-[11px] font-bold leading-tight">IGD 24 Jam</span>
+                    </button>
+
+                    <!-- Quick Action 2: Jadwal Poli -->
+                    <button onclick="openModal('modal-jadwal')" class="app-card flex flex-col items-center justify-center py-2.5 px-2 rounded-xl bg-emerald-50/80 hover:bg-emerald-50 text-teal-800 transition-colors cursor-pointer">
+                        <div class="w-8 h-8 rounded-full bg-teal-100 flex items-center justify-center mb-1">
+                            <i data-lucide="clock" class="w-4 h-4 text-teal-700"></i>
+                        </div>
+                        <span class="text-[11px] font-bold leading-tight">Jadwal Poli</span>
+                    </button>
+
+                    <!-- Quick Action 3: Lokasi -->
+                    <button onclick="openModal('modal-lokasi')" class="app-card flex flex-col items-center justify-center py-2.5 px-2 rounded-xl bg-amber-50/80 hover:bg-amber-50 text-amber-800 transition-colors cursor-pointer">
+                        <div class="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center mb-1">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-amber-600"></i>
+                        </div>
+                        <span class="text-[11px] font-bold leading-tight">Lokasi</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ================= TAB 1: BERANDA (MAIN LINKTREE VIEW) ================= -->
+            <main id="tab-beranda" class="tab-panel px-4 mt-5">
+
+                <label class="flex items-center gap-2 bg-white border border-slate-200 rounded-xl px-3 mb-3 focus-within:border-teal-500"><i data-lucide="search" class="w-4 h-4 text-slate-400"></i><input id="cari" type="search" placeholder="Cari layanan" aria-label="Cari layanan" oninput="terapkan()" class="w-full py-3 text-base bg-transparent outline-none"></label>
+<p id="kosong" class="hidden text-sm text-slate-500 text-center py-6">Layanan tidak ditemukan. Coba kata lain atau pilih Semua.</p>
+<!-- Filter Chips -->
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-3">
+                    <button onclick="filterLinks('semua', this)" class="filter-chip shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-teal-600 text-white shadow-sm transition-all cursor-pointer">
+                        Semua
+                    </button>
+                    <button onclick="filterLinks('layanan', this)" class="filter-chip shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:border-teal-300 transition-all cursor-pointer">
+                        Layanan
+                    </button>
+                    <button onclick="filterLinks('edukasi', this)" class="filter-chip shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:border-teal-300 transition-all cursor-pointer">
+                        Edukasi
+                    </button>
+                    <button onclick="filterLinks('pengaduan', this)" class="filter-chip shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:border-teal-300 transition-all cursor-pointer">
+                        Pengaduan
+                    </button>
+                </div>
+
+                <!-- Linktree Action Cards Stack -->
+                <div id="links-container" class="flex flex-col gap-3">
+
+                    <!-- 1. Highlighted Primary Card: Humas & WhatsApp Center -->
+                    <a href="https://wa.me/6285974003366?text=Halo%20Humas%20Puskesmas%20Klungkung%20I%2C%20saya%20ingin%20bertanya%20seputar%20layanan." target="_blank" rel="noopener noreferrer"
+                       data-category="layanan"
+                       class="link-item app-card group relative overflow-hidden flex items-center gap-3.5 p-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-soft border border-emerald-500/30">
+                        <div class="w-12 h-12 shrink-0 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center border border-white/25">
+                            <i data-lucide="message-circle" class="w-6 h-6 text-white"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center gap-1.5 mb-0.5">
+                                <span class="text-[10px] font-bold uppercase tracking-wider bg-amber-400 text-slate-900 px-1.5 py-0.5 rounded">Utama</span>
+                                <h2 class="font-display text-sm font-bold truncate">Humas &amp; WhatsApp Center</h2>
+                            </div>
+                            <p class="text-xs text-emerald-50/90 leading-snug">
+                                Auto-reply jadwal, rujukan &amp; info layanan
+                            </p>
+                        </div>
+                        <div class="w-8 h-8 shrink-0 rounded-full bg-white/15 flex items-center justify-center group-hover:translate-x-0.5 transition-transform">
+                            <i data-lucide="chevron-right" class="w-4 h-4 text-white"></i>
+                        </div>
+                    </a>
+
+                    <!-- 2. Konsultasi Kesehatan -->
+                    <a href="#konsultasi" onclick="handleLinkClick(event, 'Konsultasi Kesehatan', 'Anda akan diarahkan ke layanan tanya jawab bersama tenaga kesehatan Puskesmas Klungkung I.')"
+                       data-category="layanan"
+                       class="link-item app-card group flex items-center gap-3.5 p-3.5 rounded-2xl bg-white border border-slate-100 hover:border-teal-200 shadow-card">
+                        <div class="w-11 h-11 shrink-0 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-600 border border-emerald-100">
+                            <i data-lucide="stethoscope" class="w-5 h-5"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <h2 class="font-display text-[13.5px] font-bold text-slate-800 group-hover:text-teal-700 transition-colors">
+                                Konsultasi Kesehatan
+                            </h2>
+                            <p class="text-xs text-slate-500 leading-snug mt-0.5">
+                                Tanya jawab seputar kesehatan bersama tenaga kesehatan
+                            </p>
+                        </div>
+                        <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 group-hover:text-teal-600 group-hover:translate-x-0.5 transition-all shrink-0"></i>
+                    </a>
+
+                    <!-- 3. SEMARA — Pengaduan & Aspirasi -->
+                    <a href="#semara" onclick="handleLinkClick(event, 'SEMARA — Pengaduan & Aspirasi', 'Sampaikan saran, masukan, atau pengaduan layanan secara digital untuk perbaikan mutu layanan kami.')"
+                       data-category="pengaduan"
+                       class="link-item app-card group flex items-center gap-3.5 p-3.5 rounded-2xl bg-white border border-slate-100 hover:border-amber-200 shadow-card">
+                        <div class="w-11 h-11 shrink-0 rounded-xl bg-amber-50 flex items-center justify-center text-amber-600 border border-amber-100">
+                            <i data-lucide="megaphone" class="w-5 h-5"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <h2 class="font-display text-[13.5px] font-bold text-slate-800 group-hover:text-amber-700 transition-colors">
+                                SEMARA — Pengaduan &amp; Aspirasi
+                            </h2>
+                            <p class="text-xs text-slate-500 leading-snug mt-0.5">
+                                Sampaikan saran, masukan, atau pengaduan layanan secara digital
+                            </p>
+                        </div>
+                        <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 group-hover:text-amber-600 group-hover:translate-x-0.5 transition-all shrink-0"></i>
+                    </a>
+
+                    <!-- 4. Konten Promosi Kesehatan -->
+                    <a href="#promkes" onclick="handleLinkClick(event, 'Konten Promosi Kesehatan', 'Jelajahi tips hidup sehat, infografis, dan video edukasi terbaru dari Tim Promkes Klungkung I.')"
+                       data-category="edukasi"
+                       class="link-item app-card group flex items-center gap-3.5 p-3.5 rounded-2xl bg-white border border-slate-100 hover:border-teal-200 shadow-card">
+                        <div class="w-11 h-11 shrink-0 rounded-xl bg-teal-50 flex items-center justify-center text-teal-600 border border-teal-100">
+                            <i data-lucide="play-square" class="w-5 h-5"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <h2 class="font-display text-[13.5px] font-bold text-slate-800 group-hover:text-teal-700 transition-colors">
+                                Konten Promosi Kesehatan
+                            </h2>
+                            <p class="text-xs text-slate-500 leading-snug mt-0.5">
+                                Tips sehat, infografis, &amp; video edukasi terbaru
+                            </p>
+                        </div>
+                        <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 group-hover:text-teal-600 group-hover:translate-x-0.5 transition-all shrink-0"></i>
+                    </a>
+
+                    <!-- 5. Buku Saku Online Kader -->
+                    <a href="#bukusaku" onclick="handleLinkClick(event, 'Buku Saku Online Kader', 'Panduan praktis dan materi digital untuk mendukung tugas kader kesehatan di lapangan.')"
+                       data-category="edukasi"
+                       class="link-item app-card group flex items-center gap-3.5 p-3.5 rounded-2xl bg-white border border-slate-100 hover:border-teal-200 shadow-card">
+                        <div class="w-11 h-11 shrink-0 rounded-xl bg-sky-50 flex items-center justify-center text-sky-600 border border-sky-100">
+                            <i data-lucide="book-open" class="w-5 h-5"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <h2 class="font-display text-[13.5px] font-bold text-slate-800 group-hover:text-sky-700 transition-colors">
+                                Buku Saku Online Kader
+                            </h2>
+                            <p class="text-xs text-slate-500 leading-snug mt-0.5">
+                                Panduan praktis kader kesehatan di lapangan
+                            </p>
+                        </div>
+                        <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 group-hover:text-sky-600 group-hover:translate-x-0.5 transition-all shrink-0"></i>
+                    </a>
+
+                    <!-- 6. Ulasan Google Maps -->
+                    <a href="https://share.google/bYucsmakvIlXmfNoO" target="_blank" rel="noopener noreferrer"
+                       data-category="pengaduan"
+                       class="link-item app-card group flex items-center gap-3.5 p-3.5 rounded-2xl bg-white border border-slate-100 hover:border-amber-200 shadow-card">
+                        <div class="w-11 h-11 shrink-0 rounded-xl bg-amber-50 flex items-center justify-center text-amber-500 border border-amber-100">
+                            <i data-lucide="star" class="w-5 h-5 fill-amber-400"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <h2 class="font-display text-[13.5px] font-bold text-slate-800 group-hover:text-amber-700 transition-colors">
+                                Ulasan Google Maps
+                            </h2>
+                            <p class="text-xs text-slate-500 leading-snug mt-0.5">
+                                Bantu kami lebih baik dengan memberikan ulasan layanan
+                            </p>
+                        </div>
+                        <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 group-hover:text-amber-600 group-hover:translate-x-0.5 transition-all shrink-0"></i>
+                    </a>
+
+                    <!-- 7. SIJELITA — Jejaring & Jaringan -->
+                    <a href="#sijelita" onclick="handleLinkClick(event, 'SIJELITA — Jejaring & Jaringan', 'Akses informasi layanan jejaring dan jaringan di wilayah kerja UPTD. Puskesmas Klungkung I.')"
+                       data-category="layanan"
+                       class="link-item app-card group flex items-center gap-3.5 p-3.5 rounded-2xl bg-white border border-slate-100 hover:border-teal-200 shadow-card">
+                        <div class="w-11 h-11 shrink-0 rounded-xl bg-emerald-50 flex items-center justify-center text-teal-600 border border-emerald-100">
+                            <i data-lucide="network" class="w-5 h-5"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <h2 class="font-display text-[13.5px] font-bold text-slate-800 group-hover:text-teal-700 transition-colors">
+                                SIJELITA — Jejaring &amp; Jaringan
+                            </h2>
+                            <p class="text-xs text-slate-500 leading-snug mt-0.5">
+                                Informasi layanan jejaring &amp; jaringan Puskesmas Klungkung I
+                            </p>
+                        </div>
+                        <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 group-hover:text-teal-600 group-hover:translate-x-0.5 transition-all shrink-0"></i>
+                    </a>
+                </div>
+            </main>
+
+            <!-- ================= TAB 2: JADWAL (OUTPATIENT CLINIC HOURS) ================= -->
+            <section id="tab-jadwal" class="tab-panel hidden px-4 mt-5">
+                <div class="mb-4">
+                    <h2 class="font-display text-base font-bold text-slate-800">Jadwal Pelayanan Rawat Jalan</h2>
+                    <p class="text-xs text-slate-500 mt-0.5">Klaster ILP &amp; Layanan Penunjang UPTD. Puskesmas Klungkung I</p>
+                </div>
+
+                <div class="space-y-2.5">
+                    <!-- Schedule Item -->
+                    <div class="bg-white rounded-2xl p-3.5 border border-slate-100 shadow-card flex items-start justify-between gap-3">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-600 shrink-0">
+                                <i data-lucide="activity" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-bold text-slate-800">Poli Umum &amp; Klaster ILP</h3>
+                                <p class="text-xs text-slate-500 mt-0.5">Senin – Kamis: 07.30 – 14.00 WITA</p>
+                                <p class="text-xs text-slate-500">Jumat – Sabtu: 07.30 – 12.00 WITA</p>
+                            </div>
+                        </div>
+                        <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold">Buka</span>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-3.5 border border-slate-100 shadow-card flex items-start justify-between gap-3">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-sky-50 flex items-center justify-center text-sky-600 shrink-0">
+                                <i data-lucide="smile" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-bold text-slate-800">Poli Kesehatan Gigi &amp; Mulut</h3>
+                                <p class="text-xs text-slate-500 mt-0.5">Senin – Kamis: 07.30 – 13.30 WITA</p>
+                                <p class="text-xs text-slate-500">Jumat – Sabtu: 07.30 – 11.30 WITA</p>
+                            </div>
+                        </div>
+                        <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold">Buka</span>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-3.5 border border-slate-100 shadow-card flex items-start justify-between gap-3">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-pink-50 flex items-center justify-center text-pink-600 shrink-0">
+                                <i data-lucide="baby" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-bold text-slate-800">KIA / KB &amp; Imunisasi</h3>
+                                <p class="text-xs text-slate-500 mt-0.5">Senin – Kamis: 07.30 – 13.30 WITA</p>
+                                <p class="text-xs text-slate-500">Jumat – Sabtu: 07.30 – 11.30 WITA</p>
+                            </div>
+                        </div>
+                        <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold">Buka</span>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-3.5 border border-slate-100 shadow-card flex items-start justify-between gap-3">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-teal-50 flex items-center justify-center text-teal-600 shrink-0">
+                                <i data-lucide="flask-conical" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-bold text-slate-800">Laboratorium &amp; Farmasi</h3>
+                                <p class="text-xs text-slate-500 mt-0.5">Mengikuti jam layanan pendaftaran rawat jalan</p>
+                            </div>
+                        </div>
+                        <span class="px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 text-[10px] font-bold">Aktif</span>
+                    </div>
+
+                    <div class="bg-gradient-to-r from-rose-50 to-white rounded-2xl p-3.5 border border-rose-200/70 shadow-card flex items-start justify-between gap-3">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-rose-100 flex items-center justify-center text-rose-600 shrink-0">
+                                <i data-lucide="ambulance" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-bold text-rose-800">IGD &amp; Persalinan</h3>
+                                <p class="text-xs text-rose-600 font-medium mt-0.5">Setiap Hari • 24 Jam Nonstop</p>
+                            </div>
+                        </div>
+                        <span class="px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-bold animate-pulse">24 Jam</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= TAB 3: KONTAK ================= -->
+            <section id="tab-kontak" class="tab-panel hidden px-4 mt-5">
+                <div class="mb-4">
+                    <h2 class="font-display text-base font-bold text-slate-800">Kontak &amp; Lokasi</h2>
+                    <p class="text-xs text-slate-500 mt-0.5">Hubungi kami untuk informasi layanan dan kegawatdaruratan</p>
+                </div>
+
+                <div class="space-y-3">
+                    <div class="bg-white rounded-2xl p-4 border border-slate-100 shadow-card space-y-3.5">
+                        <div class="flex items-start gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center shrink-0">
+                                <i data-lucide="map-pin" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xs font-bold text-slate-800">Alamat</h3>
+                                <p class="text-xs text-slate-500 leading-relaxed mt-0.5">
+                                    UPTD. Puskesmas Klungkung I, Kabupaten Klungkung, Provinsi Bali
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="h-px bg-slate-100"></div>
+
+                        <div class="flex items-start gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
+                                <i data-lucide="phone-call" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xs font-bold text-slate-800">Hotline IGD 24 Jam</h3>
+                                <p class="text-xs text-rose-600 font-semibold mt-0.5">0859-7400-3366</p>
+                            </div>
+                        </div>
+
+                        <div class="h-px bg-slate-100"></div>
+
+                        <div class="flex items-start gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xs font-bold text-slate-800">WhatsApp Center Humas</h3>
+                                <p class="text-xs text-slate-500 mt-0.5">+62 859-7400-3366 (Layanan Informasi)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Social Media Row -->
+                    <div class="bg-white rounded-2xl p-4 border border-slate-100 shadow-card">
+                        <h3 class="text-xs font-bold text-slate-800 mb-3">Media Sosial Resmi</h3>
+                        <div class="grid grid-cols-1 gap-2">
+                            <a hidden href="#instagram" onclick="handleLinkClick(event, 'Instagram Resmi', 'Ikuti @puskesmas.klungkung1 untuk info kesehatan harian.')" class="flex flex-col items-center gap-1.5 py-3 rounded-xl bg-slate-50 hover:bg-teal-50 text-slate-700 hover:text-teal-700 transition-colors">
+                                <i data-lucide="instagram" class="w-5 h-5"></i>
+                                <span class="text-[11px] font-semibold">Instagram</span>
+                            </a>
+                            <a hidden href="#facebook" onclick="handleLinkClick(event, 'Facebook Resmi', 'Kunjungi halaman Facebook UPTD. Puskesmas Klungkung I.')" class="flex flex-col items-center gap-1.5 py-3 rounded-xl bg-slate-50 hover:bg-teal-50 text-slate-700 hover:text-teal-700 transition-colors">
+                                <i data-lucide="facebook" class="w-5 h-5"></i>
+                                <span class="text-[11px] font-semibold">Facebook</span>
+                            </a>
+                            <a href="https://www.youtube.com/channel/UCPh7aync7QjTZzTHzHZ_rog" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center gap-1.5 py-3 rounded-xl bg-slate-50 hover:bg-teal-50 text-slate-700 hover:text-teal-700 transition-colors">
+                                <i data-lucide="youtube" class="w-5 h-5"></i>
+                                <span class="text-[11px] font-semibold">YouTube</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= FOOTER ================= -->
+            <footer class="px-6 mt-8 mb-4 text-center">
+                <p class="text-[11px] text-slate-400 leading-relaxed">
+                    © 2026 UPTD. Puskesmas Klungkung I<br>
+                    Dikelola oleh <span class="font-semibold text-teal-700">Tim Promkes &amp; Humas</span>
+                </p>
+            </footer>
+
+        </div> <!-- /Scrollable App Viewport -->
+
+        <!-- ================= BOTTOM FLOATING NAVIGATION BAR ================= -->
+        <nav class="absolute bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-slate-200/80 px-4 py-2 z-30">
+            <div class="grid grid-cols-3 gap-1">
+                <button onclick="switchTab('beranda', this)" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-teal-700 transition-colors cursor-pointer">
+                    <i data-lucide="home" class="w-5 h-5"></i>
+                    <span class="text-[10px] font-bold mt-1">Beranda</span>
+                </button>
+                <button onclick="switchTab('jadwal', this)" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 hover:text-slate-600 transition-colors cursor-pointer">
+                    <i data-lucide="calendar-clock" class="w-5 h-5"></i>
+                    <span class="text-[10px] font-semibold mt-1">Jadwal</span>
+                </button>
+                <button onclick="switchTab('kontak', this)" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 hover:text-slate-600 transition-colors cursor-pointer">
+                    <i data-lucide="phone" class="w-5 h-5"></i>
+                    <span class="text-[10px] font-semibold mt-1">Kontak</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- ================= TOAST NOTIFICATION ================= -->
+        <div id="toast" class="fixed sm:absolute top-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 -translate-y-3 transition-all duration-300 w-[90%] max-w-[360px]">
+            <div class="bg-slate-900/95 backdrop-blur-md text-white px-4 py-3 rounded-2xl shadow-float flex items-center gap-2.5 border border-white/10">
+                <div class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+                    <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                </div>
+                <span id="toast-message" class="text-xs font-medium leading-snug">Tautan KLIK Satu berhasil disalin!</span>
+            </div>
+        </div>
+
+        <!-- ================= MODAL: IGD 24 JAM ================= -->
+        <div id="modal-igd" class="fixed sm:absolute inset-0 z-50 hidden items-end justify-center bg-slate-900/45 backdrop-blur-[2px]" onclick="closeModalOnBackdrop(event, 'modal-igd')">
+            <div class="modal-sheet w-full bg-white rounded-t-[2rem] p-5 pb-7 shadow-2xl translate-y-full">
+                <div class="w-10 h-1 bg-slate-200 rounded-full mx-auto mb-4"></div>
+                <div class="flex items-center justify-between mb-3">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center">
+                            <i data-lucide="ambulance" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display text-base font-bold text-slate-800">IGD 24 Jam</h3>
+                            <p class="text-[11px] text-rose-600 font-semibold">Layanan Gawat Darurat Aktif</p>
+                        </div>
+                    </div>
+                    <button onclick="closeModal('modal-igd')" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 hover:bg-slate-200 cursor-pointer">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                    Unit Gawat Darurat (IGD) &amp; Persalinan UPTD. Puskesmas Klungkung I siap melayani kegawatdaruratan medis <strong>24 jam setiap hari</strong> termasuk hari libur nasional.
+                </p>
+                <a href="tel:085974003366" class="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition-colors">
+                    <i data-lucide="phone-call" class="w-4 h-4"></i>
+                    Hubungi Darurat 0859-7400-3366
+                </a>
+            </div>
+        </div>
+
+        <!-- ================= MODAL: JADWAL POLI ================= -->
+        <div id="modal-jadwal" class="fixed sm:absolute inset-0 z-50 hidden items-end justify-center bg-slate-900/45 backdrop-blur-[2px]" onclick="closeModalOnBackdrop(event, 'modal-jadwal')">
+            <div class="modal-sheet w-full bg-white rounded-t-[2rem] p-5 pb-7 shadow-2xl translate-y-full">
+                <div class="w-10 h-1 bg-slate-200 rounded-full mx-auto mb-4"></div>
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="font-display text-base font-bold text-slate-800">Ringkasan Jadwal Poli</h3>
+                    <button onclick="closeModal('modal-jadwal')" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 hover:bg-slate-200 cursor-pointer">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <div class="space-y-2 text-xs text-slate-600 mb-4">
+                    <div class="flex justify-between p-2.5 rounded-xl bg-slate-50">
+                        <span class="font-semibold text-slate-700">Senin – Kamis</span>
+                        <span>07.30 – 14.00 WITA</span>
+                    </div>
+                    <div class="flex justify-between p-2.5 rounded-xl bg-slate-50">
+                        <span class="font-semibold text-slate-700">Jumat – Sabtu</span>
+                        <span>07.30 – 12.00 WITA</span>
+                    </div>
+                    <div class="flex justify-between p-2.5 rounded-xl bg-emerald-50 text-emerald-800">
+                        <span class="font-semibold">IGD &amp; Persalinan</span>
+                        <span class="font-bold">24 Jam Setiap Hari</span>
+                    </div>
+                </div>
+                <button onclick="closeModal('modal-jadwal'); switchTab('jadwal', document.querySelectorAll('.nav-btn')[1]);" class="w-full py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm transition-colors cursor-pointer">
+                    Lihat Detail Semua Poli
+                </button>
+            </div>
+        </div>
+
+        <!-- ================= MODAL: LOKASI ================= -->
+        <div id="modal-lokasi" class="fixed sm:absolute inset-0 z-50 hidden items-end justify-center bg-slate-900/45 backdrop-blur-[2px]" onclick="closeModalOnBackdrop(event, 'modal-lokasi')">
+            <div class="modal-sheet w-full bg-white rounded-t-[2rem] p-5 pb-7 shadow-2xl translate-y-full">
+                <div class="w-10 h-1 bg-slate-200 rounded-full mx-auto mb-4"></div>
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="font-display text-base font-bold text-slate-800">Lokasi Puskesmas</h3>
+                    <button onclick="closeModal('modal-lokasi')" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 hover:bg-slate-200 cursor-pointer">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-100 mb-4">
+                    <p class="text-xs font-bold text-slate-800">UPTD. Puskesmas Klungkung I</p>
+                    <p class="text-xs text-slate-600 mt-1">Kabupaten Klungkung, Provinsi Bali</p>
+                </div>
+                <a href="https://share.google/bYucsmakvIlXmfNoO" target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors">
+                    <i data-lucide="navigation" class="w-4 h-4"></i>
+                    Buka di Google Maps
+                </a>
+            </div>
+        </div>
+
+<div id="modal-poli" class="fixed sm:absolute inset-0 z-50 hidden items-end justify-center bg-slate-900/45" onclick="closeModalOnBackdrop(event,'modal-poli')"><div class="modal-sheet translate-y-full w-full bg-white rounded-t-3xl p-6 pb-8"><h3 id="poli-judul" class="font-display font-extrabold text-lg"></h3><div id="poli-isi" class="text-sm text-slate-600 mt-3 space-y-2"></div><p class="text-xs text-slate-500 mt-3">Status dihitung dari jadwal mingguan, belum memperhitungkan hari libur.</p><button onclick="closeModal('modal-poli')" class="w-full mt-5 py-3 rounded-xl bg-teal-600 text-white font-bold text-sm">Tutup</button></div></div>
+    </div> <!-- /App Shell Container -->
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Copy Link & Toast Notification
+        let toastTimer;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = message;
+            toast.classList.remove('opacity-0', '-translate-y-3');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', '-translate-y-3');
+            }, 2600);
+        }
+
+        function copyPortalLink() {
+            const url = window.location.href;
+            const tempInput = document.createElement('input');
+            tempInput.value = url;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('Tautan KLIK Satu berhasil disalin!');
+            } catch (err) {
+                showToast('Gagal menyalin tautan.');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // Demo link click handler
+        function handleLinkClick(event, title, description) {
+            event.preventDefault();
+            showToast(title + ' — Siap dihubungkan ke tautan resmi.');
+        }
+
+        // Filter Chips Logic
+        function filterLinks(category, activeBtn) {
+            document.querySelectorAll('.filter-chip').forEach(btn => {
+                btn.className = 'filter-chip shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:border-teal-300 transition-all cursor-pointer';
+            });
+            activeBtn.className = 'filter-chip shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-teal-600 text-white shadow-sm transition-all cursor-pointer';
+
+            document.querySelectorAll('.link-item').forEach(item => {
+                if (category === 'semua' || item.dataset.category === category) {
+                    item.classList.remove('hidden');
+                } else {
+                    item.classList.add('hidden');
+                }
+            });
+        }
+
+        // Bottom Navigation Tab Switching
+        function switchTab(tabName, activeBtn) {
+            ['beranda', 'jadwal', 'kontak'].forEach(name => {
+                document.getElementById('tab-' + name).classList.add('hidden');
+            });
+            document.getElementById('tab-' + tabName).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('text-teal-700');
+                btn.classList.add('text-slate-400');
+                btn.querySelector('span').classList.remove('font-bold');
+                btn.querySelector('span').classList.add('font-semibold');
+            });
+            if (activeBtn) {
+                activeBtn.classList.remove('text-slate-400');
+                activeBtn.classList.add('text-teal-700');
+                activeBtn.querySelector('span').classList.remove('font-semibold');
+                activeBtn.querySelector('span').classList.add('font-bold');
+            }
+
+            // Scroll smoothly to top of tab content
+            document.getElementById('scroll-container').scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Modal Sheet Controls
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            const sheet = modal.querySelector('.modal-sheet');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            requestAnimationFrame(() => {
+                sheet.classList.remove('translate-y-full');
+            });
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            const sheet = modal.querySelector('.modal-sheet');
+            sheet.classList.add('translate-y-full');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 260);
+        }
+
+        function closeModalOnBackdrop(event, id) {
+            if (event.target.id === id) {
+                closeModal(id);
+            }
+        }
+    
+let kategori='semua';
+function terapkan(){const q=document.getElementById('cari').value.trim().toLowerCase();let n=0;
+document.querySelectorAll('.link-item').forEach(i=>{const ok=(kategori==='semua'||i.dataset.category===kategori)&&i.textContent.toLowerCase().includes(q);i.classList.toggle('hidden',!ok);if(ok)n++});
+document.getElementById('kosong').classList.toggle('hidden',n>0)}
+const lama=filterLinks;filterLinks=(c,b)=>{lama(c,b);kategori=c;terapkan()};
+handleLinkClick=(e,t)=>{e.preventDefault();showToast(t+': masih prototipe, belum tersedia. Tidak ada data yang dikirim.')};
+copyPortalLink=async()=>{const d={title:'KLIK Satu',url:location.href};try{if(navigator.share){await navigator.share(d);return}await navigator.clipboard.writeText(d.url);showToast('Tautan berhasil disalin')}catch(e){if(e.name!=='AbortError')showToast('Tautan tidak bisa dibagikan dari sini')}};
+function status(judul){const w=new Date(Date.now()+8*36e5),hari=w.getUTCDay(),m=w.getUTCHours()*60+w.getUTCMinutes();
+if(judul.includes('IGD'))return '24 Jam';if(judul.includes('Lab'))return 'Ikut pendaftaran';
+const tutup=judul.includes('Umum')?(hari<5?840:720):(hari<5?810:690);return hari&&m>=450&&m<tutup?'Jam buka':'Tutup'}
+document.querySelectorAll('#tab-jadwal h3').forEach(h3=>{let k=h3.parentElement;const isi=k.querySelectorAll('p');while(k.parentElement&&k.parentElement.querySelectorAll('h3').length===1)k=k.parentElement;
+const s=status(h3.textContent),b=k.lastElementChild;b.textContent=s;if(s==='Tutup')b.className='shrink-0 text-[11px] font-bold px-2 py-1 rounded-full bg-slate-100 text-slate-600';
+k.classList.add('app-card','cursor-pointer');k.tabIndex=0;k.setAttribute('role','button');
+k.onclick=()=>{document.getElementById('poli-judul').textContent=h3.textContent;document.getElementById('poli-isi').innerHTML=[...isi].map(p=>'<p>'+p.innerHTML+'</p>').join('')+'<p class="font-semibold text-teal-700">'+s+'</p>';openModal('modal-poli')};
+k.onkeydown=e=>{if(e.key==='Enter')k.click()}});
+lucide.createIcons();
+setTimeout(()=>{const s=document.getElementById('splash');s.style.opacity=0;setTimeout(()=>s.remove(),500)},1600);
+</script>
+</body>
+</html>
