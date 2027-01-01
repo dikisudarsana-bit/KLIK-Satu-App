@@ -786,7 +786,7 @@ youtube:['YouTube','https://www.youtube.com/channel/UCPh7aync7QjTZzTHzHZ_rog'],i
 hpv:['Pendaftaran HPV DNA','https://docs.google.com/forms/d/e/1FAIpQLSfM1wWF-Yxw-9DmzRJ1YBSXZ2NQpju3CKwyJ9m8cVBL9KW6JQ/viewform'],skrining:['Skrining BPJS','https://webskrining.bpjs-kesehatan.go.id/skrining'],
 tarif:['Layanan & Tarif','https://puskesmas-klk1.klungkungkab.go.id/tarif-pelayanan/'],web:['Website Puskesmas','https://puskesmas-klk1.klungkungkab.go.id/'],survei:['Survei Kepuasan','https://zfrmz.com/lu9D61r6SlfSDRbr2djR'],
 p1:['Ibu dan Anak',DR+'19kpJYWTDFkeEVqtyhHQi-lrM-0jNhTQM','🤱'],p2:['Remaja',DR+'1UOAE1Gh1O6PkmZjrTM-PQLTZjcENhab9','🧑‍🎓'],p3:['Dewasa dan Lansia',DR+'1cm8Ol0e1Rn1dT8DElP2Wm-YunA9EuUhc','👵'],p4:['Kesehatan Mental',DR+'1LYttKgXHAH4nKd2OlvK7pdDMNCW0ArB8','🧠'],p5:['Program Kesehatan',DR+'160bs7jecP7UanWle4p_XTUzr8qRfX14C','🩺'],p6:['Hidup Bersih & Sehat',DR+'1swuBc9tp6voDHGWayHniNtcBPV-15cUZ','🧼'],p7:['Perawatan Keluarga',DR+'15bZBsbRM6VK4rE-cbgzlKELU6D_0oEwq','🏠']};
-let data={links:{},info:[],popup:'info.jpg'},sandi='';
+let data={links:{},info:[],popup:'https://drive.google.com/file/d/1s1VzPKR0U6n_DJEIjLKRw9LK_3m8Bnu-/view'},sandi='';
 const $=id=>document.getElementById(id),url=k=>data.links[k]??L[k][1];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const aman=u=>/^https:\/\//.test(u)?esc(u):'#';
@@ -801,7 +801,7 @@ shell.insertAdjacentHTML('beforeend',`
 <input id="sandi" type="password" placeholder="Kata sandi admin" class="${inp}">
 <button id="admin" class="${btn}border border-teal-600 text-teal-700">Masuk sebagai Admin</button>
 <p id="pesan" class="text-xs text-center text-rose-600">${API_URL?'':'Mode uji coba: tanpa kata sandi, perubahan hanya tersimpan di HP ini.'}</p></div>
-<div id="popup" class="absolute inset-0 z-[52] hidden items-center justify-center p-6 bg-slate-900/60"><div class="w-full bg-white rounded-3xl p-3"><img id="popup-img" alt="Info penting Puskesmas" class="w-full max-h-[60vh] object-contain rounded-2xl"><button onclick="document.getElementById('popup').style.display='none'" class="${btn}bg-teal-600 text-white mt-3">Tutup</button></div></div>
+<div id="popup" class="absolute inset-0 z-[52] hidden items-center justify-center p-6 bg-slate-900/60"><div class="w-full bg-white rounded-3xl p-3"><img id="popup-img" referrerpolicy="no-referrer" alt="Info penting Puskesmas" class="w-full max-h-[60vh] object-contain rounded-2xl"><button onclick="document.getElementById('popup').style.display='none'" class="${btn}bg-teal-600 text-white mt-3">Tutup</button></div></div>
 <a id="fab" data-k="wa" target="_blank" rel="noopener noreferrer" class="absolute right-4 bottom-24 z-40 flex items-center gap-2 px-4 py-3 rounded-full bg-emerald-600 text-white text-xs font-bold shadow-xl"><i data-lucide="message-circle" class="w-5 h-5"></i>Konsultasi &amp; Pengaduan</a>`);
 const poster='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="700" font-family="sans-serif" text-anchor="middle"><rect width="600" height="700" fill="#0F766E"/><g fill="#fff"><text x="300" y="110" font-size="44" font-weight="800">INFO PENTING</text><text x="300" y="170" font-size="26">UPTD. Puskesmas Klungkung I</text><text x="300" y="300" font-size="64" font-weight="800" fill="#FDE68A">IGD 24 JAM</text><text x="300" y="390" font-size="28">Rawat jalan mulai 07.30 WITA</text><text x="300" y="440" font-size="28">Senin sampai Sabtu</text><text x="300" y="580" font-size="28">WhatsApp 0859-7400-3366</text></g></svg>');
 // kartu menu yang langsung membuka tautan
@@ -835,7 +835,7 @@ poto=hasil;$('i-lihat').src=hasil}catch(err){showToast('Gambar tidak bisa dibaca
 $('i-simpan').onclick=()=>{data.info=data.info.filter((x,n)=>!document.querySelector(`[data-hapus="${n}"]:checked`));
 const j=$('i-judul').value.trim();if(j)data.info.unshift({judul:j,isi:$('i-isi').value.trim()});data.popup=poto;
 data.links={};document.querySelectorAll('[data-link]').forEach(x=>{const k=x.dataset.link,v=x.value.trim();if(v!==L[k][1]&&(!v||v.startsWith('https://')))data.links[k]=v});simpan();closeModal('modal-daftar')}};
-async function masuk(admin){$('login').remove();$('btn-kelola').classList.toggle('hidden',!admin);await siap;const g=$('popup-img');g.onerror=()=>{g.onerror=null;g.src=poster};g.src=data.popup||poster;$('popup').style.display='flex'}
+async function masuk(admin){$('login').remove();$('btn-kelola').classList.toggle('hidden',!admin);await siap;const g=$('popup-img');g.onerror=()=>{g.onerror=null;g.src=poster};let s=data.popup;if(!s||s==='info.jpg')s='https://drive.google.com/file/d/1s1VzPKR0U6n_DJEIjLKRw9LK_3m8Bnu-/view';const m=s.match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([\w-]+)/);g.src=m?'https://drive.google.com/thumbnail?id='+m[1]+'&sz=w1200':s;$('popup').style.display='flex'}
 $('tamu').onclick=()=>masuk(false);
 $('admin').onclick=async()=>{sandi=$('sandi').value;if(API_URL){try{const r=await(await fetch(API_URL,{method:'POST',body:JSON.stringify({password:sandi})})).json();if(!r.ok){$('pesan').textContent='Kata sandi salah';return}}catch(e){$('pesan').textContent='Server tidak bisa dihubungi';return}}masuk(true)};
 const siap=(async()=>{try{const d=API_URL?await(await fetch(API_URL)).json():JSON.parse(localStorage.getItem('kliksatu'));if(d)data={...data,...d}}catch(e){}terapkanData()})();
