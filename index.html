@@ -826,15 +826,19 @@ kartu('Humas').remove();['Informasi Layanan','Konsultasi Kesehatan','Ulasan','Ed
 async function simpan(){try{if(API_URL){const r=await(await fetch(API_URL,{method:'POST',body:JSON.stringify({password:sandi,data})})).json();if(!r.ok)throw 0}else localStorage.setItem('kliksatu',JSON.stringify(data));terapkanData();showToast(API_URL?'Tersimpan untuk semua pengguna':'Tersimpan di HP ini saja')}catch(e){showToast('Gagal menyimpan')}}
 $('btn-kelola').onclick=()=>{lembar('Kelola (Admin)',`<b class="text-sm">Tambah informasi</b><input id="i-judul" placeholder="Judul" class="${inp}"><textarea id="i-isi" placeholder="Isi singkat" class="${inp}"></textarea>
 ${data.info.map((x,n)=>`<label class="block text-sm"><input type="checkbox" data-hapus="${n}"> Hapus: ${esc(x.judul)}</label>`).join('')}
-<b class="text-sm block">Gambar pop-up (tautan https atau nama file)</b><input id="i-popup" value="${esc(data.popup)}" class="${inp}">
+<b class="text-sm block">Gambar pop-up (tautan https atau nama file)</b><input id="i-file" type="file" accept="image/*" class="${inp}"><img id="i-lihat" alt="Pratinjau poster" src="${esc(data.popup)}" class="w-full max-h-48 object-contain" onerror="this.style.display='none'" onload="this.style.display=''">
 <b class="text-sm block">Tautan</b>${Object.keys(L).map(k=>`<label class="block text-xs">${L[k][0]}<input data-link="${k}" value="${esc(url(k))}" class="${inp}"></label>`).join('')}<button id="i-simpan" class="${btn}bg-amber-500">Simpan</button>`);
+let poto=data.popup;$('i-file').onchange=async e=>{const f=e.target.files[0];if(!f)return;const tombol=$('i-simpan');tombol.disabled=true;
+try{const g=new Image();g.src=URL.createObjectURL(f);await g.decode();let sisi=1200,q=.85,hasil;
+do{const s=Math.min(1,sisi/Math.max(g.width,g.height)),c=document.createElement('canvas');c.width=g.width*s;c.height=g.height*s;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(g,0,0,c.width,c.height);hasil=c.toDataURL('image/jpeg',q);sisi*=.85;q=Math.max(.5,q-.07)}while(hasil.length>250000);
+poto=hasil;$('i-lihat').src=hasil}catch(err){showToast('Gambar tidak bisa dibaca')}tombol.disabled=false};
 $('i-simpan').onclick=()=>{data.info=data.info.filter((x,n)=>!document.querySelector(`[data-hapus="${n}"]:checked`));
-const j=$('i-judul').value.trim();if(j)data.info.unshift({judul:j,isi:$('i-isi').value.trim()});data.popup=$('i-popup').value.trim();
+const j=$('i-judul').value.trim();if(j)data.info.unshift({judul:j,isi:$('i-isi').value.trim()});data.popup=poto;
 data.links={};document.querySelectorAll('[data-link]').forEach(x=>{const k=x.dataset.link,v=x.value.trim();if(v!==L[k][1]&&(!v||v.startsWith('https://')))data.links[k]=v});simpan();closeModal('modal-daftar')}};
-function masuk(admin){$('login').remove();$('btn-kelola').classList.toggle('hidden',!admin);const g=$('popup-img');g.onerror=()=>{g.onerror=null;g.src=poster};g.src=data.popup||poster;$('popup').style.display='flex'}
+async function masuk(admin){$('login').remove();$('btn-kelola').classList.toggle('hidden',!admin);await siap;const g=$('popup-img');g.onerror=()=>{g.onerror=null;g.src=poster};g.src=data.popup||poster;$('popup').style.display='flex'}
 $('tamu').onclick=()=>masuk(false);
 $('admin').onclick=async()=>{sandi=$('sandi').value;if(API_URL){try{const r=await(await fetch(API_URL,{method:'POST',body:JSON.stringify({password:sandi})})).json();if(!r.ok){$('pesan').textContent='Kata sandi salah';return}}catch(e){$('pesan').textContent='Server tidak bisa dihubungi';return}}masuk(true)};
-(async()=>{try{const d=API_URL?await(await fetch(API_URL)).json():JSON.parse(localStorage.getItem('kliksatu'));if(d)data={...data,...d}}catch(e){}terapkanData()})();
+const siap=(async()=>{try{const d=API_URL?await(await fetch(API_URL)).json():JSON.parse(localStorage.getItem('kliksatu'));if(d)data={...data,...d}}catch(e){}terapkanData()})();
 terapkanData();
 lucide.createIcons();
 
