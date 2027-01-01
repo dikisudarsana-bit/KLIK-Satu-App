@@ -308,8 +308,8 @@ a[hidden]{display:none!important}
                         <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 group-hover:text-amber-600 group-hover:translate-x-0.5 transition-all shrink-0"></i>
                     </a>
 
-                    <!-- 4. Konten Promosi Kesehatan -->
-                    <a href="#promkes" onclick="handleLinkClick(event, 'Konten Promosi Kesehatan', 'Jelajahi tips hidup sehat, infografis, dan video edukasi terbaru dari Tim Promkes Klungkung I.')"
+                    <!-- 4. Konten Edukasi Kesehatan -->
+                    <a href="#promkes" onclick="handleLinkClick(event, 'Konten Edukasi Kesehatan', 'Jelajahi tips hidup sehat, infografis, dan video edukasi terbaru dari Tim Promkes Klungkung I.')"
                        data-category="edukasi"
                        class="link-item app-card group flex items-center gap-3.5 p-3.5 rounded-2xl bg-white border border-slate-100 hover:border-teal-200 shadow-card">
                         <div class="w-11 h-11 shrink-0 rounded-xl bg-teal-50 flex items-center justify-center text-teal-600 border border-teal-100">
@@ -317,7 +317,7 @@ a[hidden]{display:none!important}
                         </div>
                         <div class="flex-1 min-w-0">
                             <h2 class="font-display text-[13.5px] font-bold text-slate-800 group-hover:text-teal-700 transition-colors">
-                                Konten Promosi Kesehatan
+                                Konten Edukasi Kesehatan
                             </h2>
                             <p class="text-xs text-slate-500 leading-snug mt-0.5">
                                 Tips sehat, infografis, &amp; video edukasi terbaru
@@ -345,7 +345,7 @@ a[hidden]{display:none!important}
                     </a>
 
                     <!-- 6. Ulasan Google Maps -->
-                    <a href="https://share.google/bYucsmakvIlXmfNoO" target="_blank" rel="noopener noreferrer"
+                    <a href="https://share.google/3U5g4nfZIonm9DkYt" target="_blank" rel="noopener noreferrer"
                        data-category="pengaduan"
                        class="link-item app-card group flex items-center gap-3.5 p-3.5 rounded-2xl bg-white border border-slate-100 hover:border-amber-200 shadow-card">
                         <div class="w-11 h-11 shrink-0 rounded-xl bg-amber-50 flex items-center justify-center text-amber-500 border border-amber-100">
@@ -510,12 +510,12 @@ a[hidden]{display:none!important}
                     <!-- Social Media Row -->
                     <div class="bg-white rounded-2xl p-4 border border-slate-100 shadow-card">
                         <h3 class="text-xs font-bold text-slate-800 mb-3">Media Sosial Resmi</h3>
-                        <div class="grid grid-cols-1 gap-2">
-                            <a hidden href="#instagram" onclick="handleLinkClick(event, 'Instagram Resmi', 'Ikuti @puskesmas.klungkung1 untuk info kesehatan harian.')" class="flex flex-col items-center gap-1.5 py-3 rounded-xl bg-slate-50 hover:bg-teal-50 text-slate-700 hover:text-teal-700 transition-colors">
+                        <div class="grid grid-cols-3 gap-2">
+                            <a href="https://instagram.com/uptd.puskesmasklungkung1" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center gap-1.5 py-3 rounded-xl bg-slate-50 hover:bg-teal-50 text-slate-700 hover:text-teal-700 transition-colors">
                                 <i data-lucide="instagram" class="w-5 h-5"></i>
                                 <span class="text-[11px] font-semibold">Instagram</span>
                             </a>
-                            <a hidden href="#facebook" onclick="handleLinkClick(event, 'Facebook Resmi', 'Kunjungi halaman Facebook UPTD. Puskesmas Klungkung I.')" class="flex flex-col items-center gap-1.5 py-3 rounded-xl bg-slate-50 hover:bg-teal-50 text-slate-700 hover:text-teal-700 transition-colors">
+                            <a href="https://www.facebook.com/share/19zsyyhYfS/" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center gap-1.5 py-3 rounded-xl bg-slate-50 hover:bg-teal-50 text-slate-700 hover:text-teal-700 transition-colors">
                                 <i data-lucide="facebook" class="w-5 h-5"></i>
                                 <span class="text-[11px] font-semibold">Facebook</span>
                             </a>
@@ -645,6 +645,7 @@ a[hidden]{display:none!important}
             </div>
         </div>
 
+<div id="modal-daftar" class="fixed sm:absolute inset-0 z-50 hidden items-end justify-center bg-slate-900/45" onclick="closeModalOnBackdrop(event,'modal-daftar')"><div class="modal-sheet translate-y-full w-full bg-white rounded-t-3xl p-6 max-h-[80%] overflow-y-auto"><h3 id="daftar-judul" class="font-display font-extrabold text-lg mb-3"></h3><div id="daftar-isi" class="space-y-2"></div><button onclick="closeModal('modal-daftar')" class="w-full mt-4 py-3 rounded-xl bg-teal-600 text-white font-bold text-sm">Tutup</button></div></div>
 <div id="modal-poli" class="fixed sm:absolute inset-0 z-50 hidden items-end justify-center bg-slate-900/45" onclick="closeModalOnBackdrop(event,'modal-poli')"><div class="modal-sheet translate-y-full w-full bg-white rounded-t-3xl p-6 pb-8"><h3 id="poli-judul" class="font-display font-extrabold text-lg"></h3><div id="poli-isi" class="text-sm text-slate-600 mt-3 space-y-2"></div><p class="text-xs text-slate-500 mt-3">Status dihitung dari jadwal mingguan, belum memperhitungkan hari libur.</p><button onclick="closeModal('modal-poli')" class="w-full mt-5 py-3 rounded-xl bg-teal-600 text-white font-bold text-sm">Tutup</button></div></div>
     </div> <!-- /App Shell Container -->
 
@@ -773,6 +774,70 @@ k.onclick=()=>{document.getElementById('poli-judul').textContent=h3.textContent;
 k.onkeydown=e=>{if(e.key==='Enter')k.click()}});
 lucide.createIcons();
 setTimeout(()=>{const s=document.getElementById('splash');s.style.opacity=0;setTimeout(()=>s.remove(),500)},1600);
+
+// Tempel URL web app Apps Script (berakhiran /exec) di sini
+const API_URL='';
+const GS='https://script.google.com/macros/s/', DR='https://drive.google.com/drive/folders/';
+const L={ // kunci: [label, tautan bawaan]
+wa:['WhatsApp Admin/Humas','https://wa.me/6285974003366'],gizi:['Konsultasi Gizi','https://wa.me/6281999977535'],kespro:['Konsultasi Kespro & IMS','https://wa.me/6281999955782'],
+semara:['SEMARA',GS+'AKfycbxuvvh24d7KzGexrQpjr-rtZATVm7edSnbRSiwl7CHzqutnrVSb02A0ERxbyZErGqmk/exec'],sijelita:['SIJELITA',GS+'AKfycbwIr4Ov62ZH8PllqlEsnZEMIxbSpvKNZ_lZBOjQ80M9REVZ8rUlcyw60HHJ0ASYS9u9lw/exec'],
+bukusaku:['Buku Saku Kader',''],ulasan:['Ulasan','https://share.google/3U5g4nfZIonm9DkYt'],maps:['Google Maps','https://share.google/bYucsmakvIlXmfNoO'],
+youtube:['YouTube','https://www.youtube.com/channel/UCPh7aync7QjTZzTHzHZ_rog'],ig:['Instagram','https://instagram.com/uptd.puskesmasklungkung1'],fb:['Facebook','https://www.facebook.com/share/19zsyyhYfS/'],
+hpv:['Pendaftaran HPV DNA','https://docs.google.com/forms/d/e/1FAIpQLSfM1wWF-Yxw-9DmzRJ1YBSXZ2NQpju3CKwyJ9m8cVBL9KW6JQ/viewform'],skrining:['Skrining BPJS','https://webskrining.bpjs-kesehatan.go.id/skrining'],
+tarif:['Layanan & Tarif','https://puskesmas-klk1.klungkungkab.go.id/tarif-pelayanan/'],web:['Website Puskesmas','https://puskesmas-klk1.klungkungkab.go.id/'],survei:['Survei Kepuasan','https://zfrmz.com/lu9D61r6SlfSDRbr2djR'],
+p1:['Ibu dan Anak',DR+'19kpJYWTDFkeEVqtyhHQi-lrM-0jNhTQM','🤱'],p2:['Remaja',DR+'1UOAE1Gh1O6PkmZjrTM-PQLTZjcENhab9','🧑‍🎓'],p3:['Dewasa dan Lansia',DR+'1cm8Ol0e1Rn1dT8DElP2Wm-YunA9EuUhc','👵'],p4:['Kesehatan Mental',DR+'1LYttKgXHAH4nKd2OlvK7pdDMNCW0ArB8','🧠'],p5:['Program Kesehatan',DR+'160bs7jecP7UanWle4p_XTUzr8qRfX14C','🩺'],p6:['Hidup Bersih & Sehat',DR+'1swuBc9tp6voDHGWayHniNtcBPV-15cUZ','🧼'],p7:['Perawatan Keluarga',DR+'15bZBsbRM6VK4rE-cbgzlKELU6D_0oEwq','🏠']};
+let data={links:{},info:[],popup:'info.jpg'},sandi='';
+const $=id=>document.getElementById(id),url=k=>data.links[k]??L[k][1];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const aman=u=>/^https:\/\//.test(u)?esc(u):'#';
+const A=(u,isi,cls)=>`<a href="${aman(u)}" target="_blank" rel="noopener noreferrer" class="${cls}">${isi}</a>`;
+const btn='w-full py-3 rounded-xl font-bold text-sm ', inp='w-full p-3 rounded-xl border border-slate-300 text-base text-slate-800';
+const shell=$('splash').parentElement;
+shell.insertAdjacentHTML('beforeend',`
+<div id="login" class="absolute inset-0 z-[55] flex flex-col justify-center gap-3 px-8 bg-slate-50">
+<p class="font-display text-2xl font-extrabold text-teal-800 text-center">Masuk KLIK Satu</p>
+<button id="tamu" class="${btn}bg-teal-600 text-white">Masuk sebagai Tamu</button>
+<p class="text-center text-xs text-slate-500 mt-3">Khusus petugas</p>
+<input id="sandi" type="password" placeholder="Kata sandi admin" class="${inp}">
+<button id="admin" class="${btn}border border-teal-600 text-teal-700">Masuk sebagai Admin</button>
+<p id="pesan" class="text-xs text-center text-rose-600">${API_URL?'':'Mode uji coba: tanpa kata sandi, perubahan hanya tersimpan di HP ini.'}</p></div>
+<div id="popup" class="absolute inset-0 z-[52] hidden items-center justify-center p-6 bg-slate-900/60"><div class="w-full bg-white rounded-3xl p-3"><img id="popup-img" alt="Info penting Puskesmas" class="w-full max-h-[60vh] object-contain rounded-2xl"><button onclick="document.getElementById('popup').style.display='none'" class="${btn}bg-teal-600 text-white mt-3">Tutup</button></div></div>
+<a id="fab" data-k="wa" target="_blank" rel="noopener noreferrer" class="absolute right-4 bottom-24 z-40 flex items-center gap-2 px-4 py-3 rounded-full bg-emerald-600 text-white text-xs font-bold shadow-xl"><i data-lucide="message-circle" class="w-5 h-5"></i>Konsultasi &amp; Pengaduan</a>`);
+const poster='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="700" font-family="sans-serif" text-anchor="middle"><rect width="600" height="700" fill="#0F766E"/><g fill="#fff"><text x="300" y="110" font-size="44" font-weight="800">INFO PENTING</text><text x="300" y="170" font-size="26">UPTD. Puskesmas Klungkung I</text><text x="300" y="300" font-size="64" font-weight="800" fill="#FDE68A">IGD 24 JAM</text><text x="300" y="390" font-size="28">Rawat jalan mulai 07.30 WITA</text><text x="300" y="440" font-size="28">Senin sampai Sabtu</text><text x="300" y="580" font-size="28">WhatsApp 0859-7400-3366</text></g></svg>');
+// kartu menu yang langsung membuka tautan
+const kartu=j=>[...document.querySelectorAll('.link-item')].find(a=>a.textContent.includes(j));
+[['SEMARA','semara'],['SIJELITA','sijelita']].forEach(([j,k])=>{const a=kartu(j);a.removeAttribute('onclick');a.dataset.k=k;a.target='_blank';a.rel='noopener noreferrer'});
+document.querySelectorAll('a[href]').forEach(a=>{const k=Object.keys(L).find(k=>L[k][1]&&a.getAttribute('href')===L[k][1]);if(k)a.dataset.k=k});
+const daftar=kartu('Humas').parentElement;
+const tanya=[['Jam pelayanan?','Poli Umum: Senin–Kamis 07.30–14.00, Jumat–Sabtu 07.30–12.00 WITA. Poli Gigi dan KIA/KB: Senin–Kamis sampai 13.30, Jumat–Sabtu sampai 11.30.'],['IGD buka kapan?','Setiap hari, 24 jam. Telepon 0859-7400-3366.'],['Berapa tarifnya?','Lihat daftar resmi di menu Informasi Layanan, bagian Layanan & Tarif.'],['Skrining BPJS?','Bisa diisi online lewat menu Informasi Layanan.'],['Mau konsultasi?','Buka menu Konsultasi Kesehatan untuk Gizi atau Kespro & IMS.']];
+daftar.insertAdjacentHTML('beforebegin',`<div id="info-admin" class="space-y-2 mb-3"></div><div class="mb-3"><p class="font-display font-bold text-sm mb-2">Tanya cepat</p>${tanya.map(([q,a])=>`<details class="bg-white border border-slate-200 rounded-xl p-3 mb-1.5 text-sm"><summary class="font-semibold">${q}</summary><p class="text-slate-600 mt-2">${a}</p></details>`).join('')}</div><button id="btn-kelola" class="hidden ${btn}bg-amber-500 text-slate-900 mb-3">Kelola informasi &amp; tautan</button>`);
+function terapkanData(){document.querySelectorAll('a[data-k]').forEach(a=>a.href=url(a.dataset.k)||'#');
+$('info-admin').innerHTML=data.info.map(i=>`<div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-sm"><b>${esc(i.judul)}</b><p>${esc(i.isi)}</p></div>`).join('')}
+function lembar(judul,html){$('daftar-judul').textContent=judul;$('daftar-isi').innerHTML=html;openModal('modal-daftar')}
+const item=k=>A(url(k),L[k][0],'block p-3.5 rounded-xl border border-slate-200 bg-teal-50 text-sm font-semibold text-teal-800');
+const proto=handleLinkClick;
+handleLinkClick=(e,t)=>{e.preventDefault();
+if(t.includes('Konsultasi'))return lembar(t,item('gizi')+item('kespro'));
+if(t.includes('Informasi'))return lembar(t,['hpv','skrining','tarif','web','survei'].map(item).join(''));
+if(t.includes('Edukasi'))return lembar(t,'<div class="grid grid-cols-2 gap-2">'+[1,2,3,4,5,6,7].map(n=>{const k='p'+n;return A(url(k),`<span class="block text-5xl py-4 rounded-xl bg-gradient-to-br from-teal-100 to-amber-100">${L[k][2]}</span><span class="block mt-2 text-xs font-bold text-slate-700">${L[k][0]}</span>`,'block text-center p-2 rounded-2xl border border-slate-200')}).join('')+'</div>');
+if(t.includes('Buku')&&url('bukusaku'))return lembar(t,item('bukusaku'));proto(e,t)};
+const info=document.createElement('button');info.className='link-item app-card w-full text-left p-4 rounded-2xl bg-white border border-amber-300';info.dataset.category='layanan';info.innerHTML='<h2 class="font-display text-sm font-bold">Informasi Layanan &amp; Pendaftaran</h2><p class="text-xs text-slate-500">HPV DNA, skrining BPJS, tarif, survei</p>';info.onclick=e=>handleLinkClick(e,'Informasi Layanan');daftar.append(info);
+kartu('Humas').remove();['Informasi Layanan','Konsultasi Kesehatan','Ulasan','Edukasi Kesehatan','Buku Saku','SEMARA','SIJELITA'].forEach(j=>daftar.append(kartu(j)));
+async function simpan(){try{if(API_URL){const r=await(await fetch(API_URL,{method:'POST',body:JSON.stringify({password:sandi,data})})).json();if(!r.ok)throw 0}else localStorage.setItem('kliksatu',JSON.stringify(data));terapkanData();showToast(API_URL?'Tersimpan untuk semua pengguna':'Tersimpan di HP ini saja')}catch(e){showToast('Gagal menyimpan')}}
+$('btn-kelola').onclick=()=>{lembar('Kelola (Admin)',`<b class="text-sm">Tambah informasi</b><input id="i-judul" placeholder="Judul" class="${inp}"><textarea id="i-isi" placeholder="Isi singkat" class="${inp}"></textarea>
+${data.info.map((x,n)=>`<label class="block text-sm"><input type="checkbox" data-hapus="${n}"> Hapus: ${esc(x.judul)}</label>`).join('')}
+<b class="text-sm block">Gambar pop-up (tautan https atau nama file)</b><input id="i-popup" value="${esc(data.popup)}" class="${inp}">
+<b class="text-sm block">Tautan</b>${Object.keys(L).map(k=>`<label class="block text-xs">${L[k][0]}<input data-link="${k}" value="${esc(url(k))}" class="${inp}"></label>`).join('')}<button id="i-simpan" class="${btn}bg-amber-500">Simpan</button>`);
+$('i-simpan').onclick=()=>{data.info=data.info.filter((x,n)=>!document.querySelector(`[data-hapus="${n}"]:checked`));
+const j=$('i-judul').value.trim();if(j)data.info.unshift({judul:j,isi:$('i-isi').value.trim()});data.popup=$('i-popup').value.trim();
+data.links={};document.querySelectorAll('[data-link]').forEach(x=>{const k=x.dataset.link,v=x.value.trim();if(v!==L[k][1]&&(!v||v.startsWith('https://')))data.links[k]=v});simpan();closeModal('modal-daftar')}};
+function masuk(admin){$('login').remove();$('btn-kelola').classList.toggle('hidden',!admin);const g=$('popup-img');g.onerror=()=>{g.onerror=null;g.src=poster};g.src=data.popup||poster;$('popup').style.display='flex'}
+$('tamu').onclick=()=>masuk(false);
+$('admin').onclick=async()=>{sandi=$('sandi').value;if(API_URL){try{const r=await(await fetch(API_URL,{method:'POST',body:JSON.stringify({password:sandi})})).json();if(!r.ok){$('pesan').textContent='Kata sandi salah';return}}catch(e){$('pesan').textContent='Server tidak bisa dihubungi';return}}masuk(true)};
+(async()=>{try{const d=API_URL?await(await fetch(API_URL)).json():JSON.parse(localStorage.getItem('kliksatu'));if(d)data={...data,...d}}catch(e){}terapkanData()})();
+terapkanData();
+lucide.createIcons();
+
 </script>
 </body>
 </html>
