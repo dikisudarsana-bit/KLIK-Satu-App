@@ -201,8 +201,8 @@ a[hidden]{display:none!important}
             <!-- ================= QUICK ACTION PILLS (Overlapping Header) ================= -->
             <div class="relative z-20 -mt-7 px-4">
                 <div class="bg-white rounded-2xl p-2 shadow-card border border-slate-100 grid grid-cols-3 gap-1.5">
-                    <!-- Quick Action 1: Jadwal Posyandu -->
-<button onclick="bukaPosyandu()" class="app-card flex flex-col items-center justify-center py-2.5 px-2 rounded-xl bg-amber-50 text-amber-800"><div class="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center mb-1"><i data-lucide="baby" class="w-4 h-4 text-amber-600"></i></div><span class="text-[11px] font-bold leading-tight">Jadwal Posyandu</span></button>
+                    <!-- Quick Action 1: IGD 24 Jam -->
+<button onclick="openModal('modal-igd')" class="app-card flex flex-col items-center justify-center py-2.5 px-2 rounded-xl bg-rose-50/70 text-rose-700"><div class="w-8 h-8 rounded-full bg-rose-100 flex items-center justify-center mb-1"><i data-lucide="ambulance" class="w-4 h-4 text-rose-600"></i></div><span class="text-[11px] font-bold leading-tight">IGD 24 Jam</span></button>
 <!-- Quick Action 2: Jadwal Poli -->
                     <button onclick="openModal('modal-jadwal')" class="app-card flex flex-col items-center justify-center py-2.5 px-2 rounded-xl bg-emerald-50/80 hover:bg-emerald-50 text-teal-800 transition-colors cursor-pointer">
                         <div class="w-8 h-8 rounded-full bg-teal-100 flex items-center justify-center mb-1">
@@ -211,13 +211,8 @@ a[hidden]{display:none!important}
                         <span class="text-[11px] font-bold leading-tight">Jadwal Poli</span>
                     </button>
 
-                    <!-- Quick Action 3: Lokasi -->
-                    <button onclick="openModal('modal-lokasi')" class="app-card flex flex-col items-center justify-center py-2.5 px-2 rounded-xl bg-amber-50/80 hover:bg-amber-50 text-amber-800 transition-colors cursor-pointer">
-                        <div class="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center mb-1">
-                            <i data-lucide="map-pin" class="w-4 h-4 text-amber-600"></i>
-                        </div>
-                        <span class="text-[11px] font-bold leading-tight">Lokasi</span>
-                    </button>
+                    <!-- Quick Action 3: Jadwal Posyandu -->
+<button onclick="bukaPosyandu()" class="app-card flex flex-col items-center justify-center py-2.5 px-2 rounded-xl bg-amber-50 text-amber-800"><div class="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center mb-1"><i data-lucide="baby" class="w-4 h-4 text-amber-600"></i></div><span class="text-[11px] font-bold leading-tight">Jadwal Posyandu</span></button>
                 </div>
             </div>
 
