@@ -380,7 +380,7 @@ a[hidden]{display:none!important}
             <section id="tab-jadwal" class="tab-panel hidden px-4 mt-5">
                 <div class="mb-4">
                     <h2 class="font-display text-base font-bold text-slate-800">Jadwal Pelayanan Rawat Jalan</h2>
-                    <p class="text-xs text-slate-500 mt-0.5">Klaster ILP &amp; Layanan Penunjang UPTD. Puskesmas Klungkung I</p>
+                    <p class="text-xs text-slate-500 mt-0.5">Klaster ILP, Loket &amp; Layanan Penunjang UPTD. Puskesmas Klungkung I</p>
                 </div>
 
                 <div class="space-y-2.5">
@@ -391,7 +391,7 @@ a[hidden]{display:none!important}
                                 <i data-lucide="activity" class="w-5 h-5"></i>
                             </div>
                             <div>
-                                <h3 class="text-sm font-bold text-slate-800">Poli Umum &amp; Klaster ILP</h3>
+                                <h3 class="text-sm font-bold text-slate-800">Klaster 2 (Anak, Balita dan Remaja)</h3>
                                 <p class="text-xs text-slate-500 mt-0.5">Senin – Kamis: 07.30 – 14.00 WITA</p>
                                 <p class="text-xs text-slate-500">Jumat – Sabtu: 07.30 – 12.00 WITA</p>
                             </div>
@@ -419,7 +419,7 @@ a[hidden]{display:none!important}
                                 <i data-lucide="baby" class="w-5 h-5"></i>
                             </div>
                             <div>
-                                <h3 class="text-sm font-bold text-slate-800">KIA / KB &amp; Imunisasi</h3>
+                                <h3 class="text-sm font-bold text-slate-800">Klaster 2 (Ibu Hamil, Nifas, KB, dan Imunisasi)</h3>
                                 <p class="text-xs text-slate-500 mt-0.5">Senin – Kamis: 07.30 – 13.30 WITA</p>
                                 <p class="text-xs text-slate-500">Jumat – Sabtu: 07.30 – 11.30 WITA</p>
                             </div>
@@ -598,7 +598,7 @@ a[hidden]{display:none!important}
                         <i data-lucide="x" class="w-4 h-4"></i>
                     </button>
                 </div>
-                <div class="space-y-2 text-xs text-slate-600 mb-4">
+                <div class="space-y-2 text-xs text-slate-600 mb-4 max-h-[50dvh] overflow-y-auto">
                     <div class="flex justify-between p-2.5 rounded-xl bg-slate-50">
                         <span class="font-semibold text-slate-700">Senin – Kamis</span>
                         <span>07.30 – 14.00 WITA</span>
@@ -761,7 +761,13 @@ copyPortalLink=async()=>{const d={title:'KLIK Satu',url:location.href};try{if(na
 function status(judul){const w=new Date(Date.now()+8*36e5),hari=w.getUTCDay(),m=w.getUTCHours()*60+w.getUTCMinutes();
 if(judul.includes('IGD'))return '24 Jam';if(judul.includes('Lab'))return 'Ikut pendaftaran';
 const tutup=judul.includes('Umum')?(hari<5?840:720):(hari<5?810:690);return hari&&m>=450&&m<tutup?(judul.includes('KIA')&&hari===3?'Imunisasi saja':'Jam buka'):'Tutup'}
-document.querySelectorAll('#tab-jadwal h3').forEach(x=>{if(/Umum|Gigi|KIA/.test(x.textContent))x.parentElement.insertAdjacentHTML('beforeend','<p class="text-xs font-bold text-amber-700 mt-1"></p>')});
+document.querySelectorAll('#tab-jadwal h3').forEach(x=>{if(/Klaster|Gigi|Loket|Skrining/.test(x.textContent))x.parentElement.insertAdjacentHTML('beforeend','<p class="text-xs font-bold text-amber-700 mt-1"></p>')});
+{const cari=t=>[...document.querySelectorAll('#tab-jadwal h3')].find(x=>x.textContent.includes(t));
+const kartuJ=x=>{let k=x.parentElement;while(k.parentElement.querySelectorAll('h3').length===1)k=k.parentElement;return k};
+const salin=(asal,judul)=>{const k=asal.cloneNode(true);k.querySelector('h3').textContent=judul;return k};
+const u=kartuJ(cari('Anak, Balita')),i=kartuJ(cari('Ibu Hamil'));
+const k3=salin(u,'Klaster 3 (Dewasa dan Lansia)'),k4=salin(u,'Klaster 4 (Penyakit Menular)');u.after(k3,k4,i);
+const r=salin(u,'Loket Rujukan');i.after(r);r.after(salin(u,'Skrining Kesehatan'))}
 document.querySelectorAll('#tab-jadwal h3').forEach(h3=>{let k=h3.parentElement;const isi=k.querySelectorAll('p');while(k.parentElement&&k.parentElement.querySelectorAll('h3').length===1)k=k.parentElement;
 const s=status(h3.textContent),b=k.lastElementChild;b.textContent=s;if(s==='Tutup')b.className='shrink-0 text-[11px] font-bold px-2 py-1 rounded-full bg-slate-100 text-slate-600';
 k.classList.add('app-card','cursor-pointer');k.tabIndex=0;k.setAttribute('role','button');
@@ -806,15 +812,18 @@ document.querySelectorAll('a[href]').forEach(a=>{const k=Object.keys(L).find(k=>
 const daftar=kartu('Humas').parentElement;
 const tanya=[['Jam pelayanan?','Poli Umum: Senin–Kamis 07.30–14.00, Jumat–Sabtu 07.30–12.00 WITA. Poli Gigi dan KIA/KB: Senin–Kamis sampai 13.30, Jumat–Sabtu sampai 11.30. Rabu: hanya imunisasi bayi. Pelayanan KIA dan KB tidak dilaksanakan.'],['IGD buka kapan?','Setiap hari, 24 jam. Telepon 0859-7400-3366.'],['Berapa tarifnya?','Lihat daftar resmi di menu Informasi Layanan, bagian Layanan & Tarif.'],['Skrining BPJS?','Bisa diisi online lewat menu Informasi Layanan.'],['Mau konsultasi?','Buka menu Konsultasi Kesehatan untuk Gizi atau Kespro & IMS.']];
 daftar.insertAdjacentHTML('beforebegin',`<div id="info-admin" class="space-y-2 mb-3"></div><div class="mb-3"><p class="font-display font-bold text-sm mb-2">Tanya cepat</p>${tanya.map(([q,a])=>`<details class="bg-white border border-slate-200 rounded-xl p-3 mb-1.5 text-sm"><summary class="font-semibold">${q}</summary><p class="text-slate-600 mt-2">${a}</p></details>`).join('')}</div><button id="btn-kelola" class="hidden ${btn}bg-amber-500 text-slate-900 mb-3">Kelola informasi &amp; tautan</button>`);
-const J={umum:['Umum','07.30','14.00','07.30','12.00',''],gigi:['Gigi','07.30','13.30','07.30','11.30',''],kia:['KIA','07.30','13.30','07.30','11.30','Rabu: hanya imunisasi bayi. Pelayanan KIA dan KB tidak dilaksanakan.']};
-const jadwal=k=>data.jadwal?.[k]??J[k].slice(1);
+const U=['07.30','14.00','07.30','12.00',''],K=['07.30','13.30','07.30','11.30'],X=['','','','',''];
+const J={k2a:['Klaster 2 (Anak, Balita dan Remaja)',...U],k3:['Klaster 3 (Dewasa dan Lansia)',...U],k4:['Klaster 4 (Penyakit Menular)',...U],kia:['Klaster 2 (Ibu Hamil, Nifas, KB, dan Imunisasi)',...K,'Rabu: hanya imunisasi bayi. Pelayanan ibu hamil, nifas, dan KB tidak dilaksanakan.'],gigi:['Gigi',...K,''],rujukan:['Loket Rujukan',...X],skrining:['Skrining Kesehatan',...X]};
+const jadwal=k=>data.jadwal?.[k]||(/^k[234]/.test(k)&&data.jadwal?.umum)||J[k].slice(1);
+const rentang=(a,b)=>a&&b?`${a} – ${b} WITA`:'belum diisi';
 const menit=t=>{const[a,b]=t.split('.');return a*60+ +b};
 function terapkanJadwal(){const w=new Date(Date.now()+8*36e5),hari=w.getUTCDay(),m=w.getUTCHours()*60+w.getUTCMinutes();
 Object.keys(J).forEach(k=>{const h3=[...document.querySelectorAll('#tab-jadwal h3')].find(x=>x.textContent.includes(J[k][0])),p=h3.parentElement.querySelectorAll('p'),[a,b,c,d,cat]=jadwal(k);
-p[0].textContent=`Senin – Kamis: ${a} – ${b} WITA`;p[1].textContent=`Jumat – Sabtu: ${c} – ${d} WITA`;p[2].textContent=cat;
+p[0].textContent=`Senin – Kamis: ${rentang(a,b)}`;p[1].textContent=`Jumat – Sabtu: ${rentang(c,d)}`;p[2].textContent=cat;
 const buka=hari&&m>=menit(hari<5?a:c)&&m<menit(hari<5?b:d),lencana=h3.closest('[role=button]').lastElementChild;
-lencana.textContent=!buka?'Tutup':hari===3&&/rabu.*imunisasi/i.test(cat)?'Imunisasi saja':'Jam buka'});
-const q=document.querySelector('#info-admin+div details p');if(q)q.textContent=Object.keys(J).map(k=>{const[a,b,c,d,cat]=jadwal(k);return `${J[k][0]}: Senin–Kamis ${a}–${b}, Jumat–Sabtu ${c}–${d} WITA. ${cat}`}).join(' ')}
+lencana.textContent=!(hari<5?a&&b:c&&d)?'Belum diisi':!buka?'Tutup':hari===3&&/rabu.*imunisasi/i.test(cat)?'Imunisasi saja':'Jam buka'});
+const q=document.querySelector('#info-admin+div details p');if(q)q.textContent=Object.keys(J).map(k=>{const[a,b,c,d,cat]=jadwal(k);return `${J[k][0]}: Senin–Kamis ${rentang(a,b)}, Jumat–Sabtu ${rentang(c,d)}. ${cat}`}).join(' ');
+document.querySelector('#modal-jadwal .space-y-2').innerHTML=Object.keys(J).map(k=>{const[a,b,c,d,cat]=jadwal(k);return `<div class="p-2.5 rounded-xl bg-slate-50"><b>${J[k][0]}</b><p>Senin–Kamis: ${rentang(a,b)}</p><p>Jumat–Sabtu: ${rentang(c,d)}</p>${cat?`<p class="text-amber-700">${esc(cat)}</p>`:''}</div>`}).join('')+'<div class="p-2.5 rounded-xl bg-emerald-50 text-emerald-800 font-bold">IGD &amp; Persalinan: 24 jam setiap hari</div>'}
 const KOLOM=[['nama','Nama Posyandu'],['lokasi','Lokasi'],['hari','Hari'],['tanggal','Tanggal']];
 const barisPos=(x={})=>`<div data-pos class="border border-slate-200 rounded-xl p-2 space-y-1">${KOLOM.map(([k,l])=>`<input data-k-pos="${k}" placeholder="${l}" aria-label="${l}" value="${esc(x[k]||'')}" class="${inp}">`).join('')}<button type="button" onclick="this.parentElement.remove()" class="text-xs font-bold text-rose-600">Hapus Posyandu ini</button></div>`;
 const POS=[{"nama": "Kamboja", "lokasi": "Br Kangin, Jumpai", "hari": "Sabtu", "tanggal": "2 Januari 2027"}, {"nama": "Dahlia", "lokasi": "Br Kawan, Jumpai", "hari": "Sabtu", "tanggal": "9 Januari 2027"}, {"nama": "Arjuna", "lokasi": "Dusun Pande Mas, Kamasan", "hari": "Jumat", "tanggal": "15 Januari 2027"}, {"nama": "Bima", "lokasi": "Dusun Sangging, Kamasan", "hari": "Senin", "tanggal": "18 Januari 2027"}, {"nama": "Darmawangsa", "lokasi": "Dusun Kc. Dawa, Kamasan", "hari": "Sabtu", "tanggal": "16 Januari 2027"}, {"nama": "Kresna", "lokasi": "Dusun Tabanan, Kamasan", "hari": "Selasa", "tanggal": "19 Januari 2027"}, {"nama": "Melati", "lokasi": "KP Gelgel, KP Gelgel", "hari": "Sabtu", "tanggal": "9 Januari 2027"}, {"nama": "Kamboja", "lokasi": "Tangkas, Gelgel", "hari": "Senin", "tanggal": "4 Januari 2027"}, {"nama": "Kartika", "lokasi": "Br Jero Agung, Gelgel", "hari": "Sabtu", "tanggal": "2 Januari 2027"}, {"nama": "Anggrek", "lokasi": "Br Jero Kapal, Gelgel", "hari": "Jumat", "tanggal": "15 Januari 2027"}, {"nama": "Mawar", "lokasi": "Br Minggir, Gelgel", "hari": "Senin", "tanggal": "18 Januari 2027"}, {"nama": "Kembang Jaya", "lokasi": "Pancoran, Gelgel", "hari": "Sabtu", "tanggal": "9 Januari 2027"}, {"nama": "Tunas Mekar", "lokasi": "Pegatepan, Gelgel", "hari": "Senin", "tanggal": "4 Januari 2027"}, {"nama": "Cempaka", "lokasi": "Satra Kangin, Satra", "hari": "Senin", "tanggal": "18 Januari 2027"}, {"nama": "Delima", "lokasi": "Satra Kawan, Satra", "hari": "Senin", "tanggal": "18 Januari 2027"}, {"nama": "Buana Ayu", "lokasi": "Sangkan Buana, SP Kauh", "hari": "Senin", "tanggal": "4 Januari 2027"}, {"nama": "Saraswati", "lokasi": "Budaga, SP Kauh", "hari": "Sabtu", "tanggal": "9 Januari 2027"}, {"nama": "Gita Buana", "lokasi": "Pegending, SP Kauh", "hari": "Sabtu", "tanggal": "2 Januari 2027"}, {"nama": "Lingkungan Galiran + Kodim", "lokasi": "Galiran + Kodim (Br. Ayung), SP Kelod", "hari": "Selasa", "tanggal": "19 Januari 2027"}, {"nama": "Lingkungan Kemoning Kaja + Klod", "lokasi": "Kemoning Kaja + Klod (Diwantilan Kemoning), SP Kelod", "hari": "Rabu", "tanggal": "20 Januari 2027"}, {"nama": "Lingkungan Pekandelan", "lokasi": "Pekandelan (Jln Cempaka), SP Kelod", "hari": "Sabtu", "tanggal": "9 Januari 2027"}, {"nama": "Br Lebah + Br Pande", "lokasi": "Br Lebah + Br Pande, SP KK", "hari": "Rabu", "tanggal": "20 Januari 2027"}, {"nama": "Gunung Niang + KP Lebah", "lokasi": "Gunung Niang + KP Lebah, SP KK", "hari": "Selasa", "tanggal": "19 Januari 2027"}, {"nama": "Mergan + KP Jawa", "lokasi": "Mergan + KP Jawa, SP KK", "hari": "Senin", "tanggal": "18 Januari 2027"}, {"nama": "Srikandi I", "lokasi": "Tegal Ambengan, Tangkas", "hari": "Sabtu", "tanggal": "16 Januari 2027"}, {"nama": "Sekar Sari", "lokasi": "Tusan, Tangkas", "hari": "Selasa", "tanggal": "19 Januari 2027"}, {"nama": "Srikandi II", "lokasi": "Tgl Meranggen, Tangkas", "hari": "Jumat", "tanggal": "15 Januari 2027"}, {"nama": "Segar Puri", "lokasi": "Br Peken, Tangkas", "hari": "Senin", "tanggal": "18 Januari 2027"}, {"nama": "Kunti", "lokasi": "Jelantik Kuribatu, Tojan", "hari": "Senin", "tanggal": "4 Januari 2027"}, {"nama": "Drupadi", "lokasi": "Jelantik Mamoran, Tojan", "hari": "Jumat", "tanggal": "8 Januari 2027"}, {"nama": "Srikandi", "lokasi": "Tojan Kaler, Tojan", "hari": "Sabtu", "tanggal": "16 Januari 2027"}, {"nama": "Laksmi", "lokasi": "Tojan Kelod, Tojan", "hari": "Sabtu", "tanggal": "9 Januari 2027"}];
@@ -827,11 +836,12 @@ const item=k=>A(url(k),L[k][0],'block p-3.5 rounded-xl border border-slate-200 b
 const proto=handleLinkClick;
 handleLinkClick=(e,t)=>{e.preventDefault();
 if(t.includes('Konsultasi'))return lembar(t,item('gizi')+item('kespro'));
-if(t.includes('Informasi'))return lembar(t,['hpv','skrining','tarif','web','survei'].map(item).join(''));
+if(t.includes('Informasi'))return lembar(t,['hpv','skrining','tarif','web'].map(item).join(''));
 if(t.includes('Edukasi'))return lembar(t,'<div class="grid grid-cols-2 gap-2">'+[1,2,3,4,5,6,7].map(n=>{const k='p'+n;return A(url(k),`<span class="block text-5xl py-4 rounded-xl bg-gradient-to-br from-teal-100 to-amber-100">${L[k][2]}</span><span class="block mt-2 text-xs font-bold text-slate-700">${L[k][0]}</span>`,'block text-center p-2 rounded-2xl border border-slate-200')}).join('')+'</div>');
 if(t.includes('Buku')&&url('bukusaku'))return lembar(t,item('bukusaku'));proto(e,t)};
-const info=document.createElement('button');info.className='link-item app-card w-full text-left p-4 rounded-2xl bg-white border border-amber-300';info.dataset.category='layanan';info.innerHTML='<h2 class="font-display text-sm font-bold">Informasi Layanan &amp; Pendaftaran</h2><p class="text-xs text-slate-500">HPV DNA, skrining BPJS, tarif, survei</p>';info.onclick=e=>handleLinkClick(e,'Informasi Layanan');daftar.append(info);
-kartu('Humas').remove();['Informasi Layanan','Konsultasi Kesehatan','Ulasan','Edukasi Kesehatan','Buku Saku','SEMARA','SIJELITA'].forEach(j=>daftar.append(kartu(j)));
+const info=document.createElement('button');info.className='link-item app-card w-full text-left p-4 rounded-2xl bg-white border border-amber-300';info.dataset.category='layanan';info.innerHTML='<h2 class="font-display text-sm font-bold">Informasi Layanan &amp; Pendaftaran</h2><p class="text-xs text-slate-500">HPV DNA, skrining BPJS, tarif, website</p>';info.onclick=e=>handleLinkClick(e,'Informasi Layanan');daftar.append(info);
+const sv=document.createElement('a');sv.dataset.k='survei';sv.target='_blank';sv.rel='noopener noreferrer';sv.className='link-item app-card block p-4 rounded-2xl bg-white border border-slate-200';sv.dataset.category='pengaduan';sv.innerHTML='<h2 class="font-display text-sm font-bold">Survei Kepuasan</h2><p class="text-xs text-slate-500">Nilai pelayanan Puskesmas</p>';daftar.append(sv);
+kartu('Humas').remove();['Informasi Layanan','Konsultasi Kesehatan','Ulasan','Edukasi Kesehatan','Buku Saku','Survei Kepuasan','SEMARA','SIJELITA'].forEach(j=>daftar.append(kartu(j)));
 async function simpan(){try{if(API_URL){const r=await(await fetch(API_URL,{method:'POST',body:JSON.stringify({password:sandi,data})})).json();if(!r.ok)throw 0}else localStorage.setItem('kliksatu',JSON.stringify(data));terapkanData();showToast(API_URL?'Tersimpan untuk semua pengguna':'Tersimpan di HP ini saja')}catch(e){showToast('Gagal menyimpan')}}
 $('btn-kelola').onclick=()=>{lembar('Kelola (Admin)',`<b class="text-sm">Tambah informasi</b><input id="i-judul" placeholder="Judul" class="${inp}"><textarea id="i-isi" placeholder="Isi singkat" class="${inp}"></textarea>
 ${data.info.map((x,n)=>`<label class="block text-sm"><input type="checkbox" data-hapus="${n}"> Hapus: ${esc(x.judul)}</label>`).join('')}
